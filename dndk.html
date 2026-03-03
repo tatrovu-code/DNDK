@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đăng nhập | Hoctot88</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:#f3f7fb;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.box{
+  width:380px;
+  background:#fff;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+
+h2{
+  text-align:center;
+  color:#174a7e;
+  margin-bottom:20px;
+}
+
+.input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid #d0dbea;
+  margin-bottom:14px;
+  font-size:14px;
+}
+
+.password-box{
+  position:relative;
+}
+
+.password-box input{
+  padding-right:42px;
+}
+
+.eye{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  font-size:18px;
+  color:#174a7e;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  background:#174a7e;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{opacity:.9}
+
+.links{
+  text-align:center;
+  margin-top:15px;
+  font-size:14px;
+}
+
+.links a{
+  color:#174a7e;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <!-- ĐĂNG NHẬP -->
+  <div id="loginBox">
+    <h2>Đăng nhập</h2>
+
+    <input id="loginUser" class="input" placeholder="Tên đăng nhập">
+
+    <div class="password-box">
+      <input id="loginPass" class="input" type="password" placeholder="Mật khẩu">
+      <span class="eye" onclick="toggle('loginPass')">👁</span>
+    </div>
+
+    <button onclick="login()">Đăng nhập</button>
+
+    <div class="links">
+      <a>Quên mật khẩu?</a><br>
+      Chưa có tài khoản?
+      <a onclick="showRegister()">Đăng ký</a>
+    </div>
+  </div>
+
+  <!-- ĐĂNG KÝ -->
+  <div id="registerBox" class="hidden">
+    <h2>Đăng ký</h2>
+
+    <input id="regUser" class="input" placeholder="Tên tài khoản">
+    <input id="regEmail" class="input" type="email" placeholder="Email">
+
+    <div class="password-box">
+      <input id="regPass" class="input" type="password" placeholder="Mật khẩu">
+      <span class="eye" onclick="toggle('regPass')">👁</span>
+    </div>
+
+    <button onclick="register()">Đăng ký</button>
+
+    <div class="links">
+      Đã có tài khoản?
+      <a onclick="showLogin()">Đăng nhập</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(id){
+  const x = document.getElementById(id);
+  x.type = x.type === "password" ? "text" : "password";
+}
+
+function showRegister(){
+  loginBox.classList.add("hidden");
+  registerBox.classList.remove("hidden");
+}
+
+function showLogin(){
+  registerBox.classList.add("hidden");
+  loginBox.classList.remove("hidden");
+}
+
+/* ĐĂNG KÝ THẬT */
+function register(){
+  const user = regUser.value.trim();
+  const pass = regPass.value.trim();
+
+  if(user === "" || pass === ""){
+    alert("Nhập đủ thông tin đi đại ka 😑");
+    return;
+  }
+
+  localStorage.setItem("ht88_user", user);
+  localStorage.setItem("ht88_pass", pass);
+
+  alert("Đăng ký thành công!");
+  showLogin();
+}
+
+/* ĐĂNG NHẬP THẬT */
+function login(){
+  const user = loginUser.value.trim();
+  const pass = loginPass.value.trim();
+
+  const u = localStorage.getItem("ht88_user");
+  const p = localStorage.getItem("ht88_pass");
+
+  if(user === u && pass === p){
+    window.location.href = "https://sites.google.com/view/hoctot88/m%E1%BB%9F-%C4%91%E1%BA%A7u/trang-ch%E1%BB%A7";
+  } else {
+    alert("Sai tài khoản hoặc mật khẩu!");
+  }
+}
+</script>
+
+</body>
+</html>
